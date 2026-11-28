@@ -243,7 +243,7 @@ Developed by:
 - Fay Lee
 
 **University of Ottawa**  
-CSI4104 - Software Engineering Project
+CSI4104 - VR
 
 ## Future Improvements
 
