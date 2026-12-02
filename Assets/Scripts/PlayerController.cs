@@ -1,6 +1,5 @@
 
 using UnityEngine;
-using UnityEngine.XR.Interaction.Toolkit.Inputs.Simulation;
 
 [RequireComponent(typeof(CharacterController))]
 public class PlayerController : MonoBehaviour
@@ -16,19 +15,15 @@ public class PlayerController : MonoBehaviour
     private float gravity = -9.81f;
     private float verticalVelocity = 0f;
     private bool isPaused;
-    private XRInteractionSimulator interactionSimulator;
-    private bool simulatorPointAndClickBeforePause;
 
     void Start()
     {
         controller = GetComponent<CharacterController>();
-        interactionSimulator = FindAnyObjectByType<XRInteractionSimulator>();
 
         Camera cameraComponent = GetComponentInChildren<Camera>();
 
         if (cameraComponent == null)
         {
-            Debug.LogError("PlayerController: No child camera found.");
             enabled = false;
             return;
         }
@@ -90,19 +85,6 @@ public class PlayerController : MonoBehaviour
 
     public void SetPaused(bool paused)
     {
-        if (interactionSimulator != null)
-        {
-            if (paused && !isPaused)
-            {
-                simulatorPointAndClickBeforePause = interactionSimulator.usePointAndClick;
-                interactionSimulator.usePointAndClick = false;
-            }
-            else if (!paused && isPaused)
-            {
-                interactionSimulator.usePointAndClick = simulatorPointAndClickBeforePause;
-            }
-        }
-
         isPaused = paused;
         if (!paused)
             Time.timeScale = 1f;

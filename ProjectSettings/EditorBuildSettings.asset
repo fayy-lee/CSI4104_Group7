@@ -12,6 +12,7 @@ EditorBuildSettings:
     path: Assets/Scenes/RehabilitationRoom.unity
     guid: b3ca4424bd77fda41a642e3e845ed4c8
   m_configObjects:
+    com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
     com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 7cfee759a38ef234babe1108fcac102f, type: 2}
     com.unity.xr.openxr.settings4: {fileID: 11400000, guid: 7d4a9a781ad3b934fb31c269e46fd2b6, type: 2}

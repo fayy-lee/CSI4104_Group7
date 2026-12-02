@@ -18,21 +18,20 @@ public static class AccessibleUIFactory
             return;
         }
 
-        InputActionAsset actions = InputSystem.actions;
+        InputActionAsset actions = module.actionsAsset;
         if (actions == null)
         {
-            Debug.LogError("The project-wide Input Actions asset is not configured.", context);
+            Debug.LogError("The InputSystemUIInputModule has no Input Actions asset assigned.", context);
             return;
         }
 
         InputActionMap uiMap = actions.FindActionMap("UI", false);
         if (uiMap == null)
         {
-            Debug.LogError("The project-wide Input Actions asset has no UI action map.", context);
+            Debug.LogError("The InputSystemUIInputModule's Input Actions asset has no UI action map.", context);
             return;
         }
 
-        module.actionsAsset = actions;
         module.point = FindUIAction(uiMap, "Point", context);
         module.move = FindUIAction(uiMap, "Navigate", context);
         module.submit = FindUIAction(uiMap, "Submit", context);
