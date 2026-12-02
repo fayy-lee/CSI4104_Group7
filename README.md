@@ -2,9 +2,11 @@
 
 ACT-FAST is an academic Unity prototype exploring how interactive 3D environments can support accessible, engaging rehabilitation-inspired activities and stroke education.
 
-The application features a desktop rehabilitation environment with four interactive stations where users can practise object placement, explore everyday activities, follow guided movement instructions, and access educational resources.
+The application features an interactive 3D rehabilitation environment with four activity stations where users can practise object placement, explore everyday activities, follow guided movement instructions, and access educational resources.
 
-> **Note:** ACT-FAST is designed to run in desktop Play Mode or as a standalone desktop application. A VR headset is not required for the demonstration. This is an educational prototype, not a clinical rehabilitation product or a substitute for professional medical care.
+The project supports both **desktop interaction and simulated VR interaction**, allowing users to explore the environment using traditional keyboard and mouse controls or simulated XR controllers.
+
+> **Note:** ACT-FAST is designed to run in desktop Play Mode or as a standalone desktop application. Its simulated XR demonstration does not require a physical VR headset. This is an educational prototype, not a clinical rehabilitation product or a substitute for professional medical care.
 
 ## Table of Contents
 
@@ -46,7 +48,7 @@ The main menu provides the application's starting point and navigation options.
 
 ### 2. Interactive Rehabilitation Environment
 
-Users explore a furnished 3D rehabilitation room using first-person desktop controls.
+Users explore a furnished 3D rehabilitation room using desktop controls or simulated XR interaction.
 
 The environment includes:
 
@@ -87,7 +89,19 @@ Educational content is available through the main menu and the rehabilitation ro
 
 Users can browse informational resources without leaving the application.
 
-### 7. Accessible Interface and Navigation
+### 7. Simulated VR Interaction
+
+The project incorporates Unity's XR Interaction Toolkit to demonstrate VR-style interaction within the rehabilitation environment.
+
+- Simulated XR Origin and controller setup.
+- Visible simulated controller models.
+- XR-compatible interface interaction.
+- Simulated controller input through the XR Interaction Simulator.
+- XR interaction support without requiring a physical headset.
+
+The simulated XR implementation allows the project to demonstrate how the rehabilitation environment could be experienced through a VR interface while remaining accessible through a desktop setup.
+
+### 8. Accessible Interface and Navigation
 
 The application includes a consistent interface for menus, activity instructions, progress feedback, and navigation.
 
@@ -95,7 +109,7 @@ Keyboard and mouse controls allow users to explore the environment and interact 
 
 ## Demonstration
 
-The project is intended to be demonstrated through a desktop application walkthrough.
+The project supports a desktop walkthrough and a simulated VR demonstration.
 
 The demonstration can cover:
 
@@ -107,8 +121,9 @@ The demonstration can cover:
 6. Exploring the Everyday Activities station.
 7. Following the Guided Movement activity.
 8. Browsing resources within the rehabilitation room.
-9. Using the pause and navigation controls.
-10. Returning to the main menu.
+9. Demonstrating the simulated XR environment and controller-based interaction.
+10. Using the pause and navigation controls.
+11. Returning to the main menu.
 
 ## Technologies Used
 
@@ -117,7 +132,9 @@ The demonstration can cover:
 | Unity 6 | 3D environment and application development |
 | C# | Application logic, activities, and interactions |
 | Unity UI System | Menus, instructions, and interface elements |
-| XR Interaction Toolkit | XR-related Unity project components and tooling |
+| XR Interaction Toolkit | Simulated VR controllers and XR interaction |
+| XR Interaction Simulator | Desktop-based simulation of XR input |
+| OpenXR | XR project configuration and compatibility |
 | Git | Version control |
 | GitHub | Source code management and collaboration |
 
@@ -128,9 +145,11 @@ The demonstration can cover:
 Before running the project, ensure you have:
 
 - [Unity Hub](https://unity.com/)
-- Unity 6, using a compatible editor version
+- Unity 6.6.8f1 or a compatible editor version
 - Git (for cloning the repository)
 - Windows operating system (for the intended desktop demonstration)
+
+A physical VR headset is not required to run the desktop or simulated XR demonstration.
 
 ### Clone the Repository
 
@@ -173,6 +192,8 @@ To run ACT-FAST without opening the Unity Editor:
 
 ## Controls
 
+### Desktop Mode
+
 | Input | Action |
 |---|---|
 | W | Move forward |
@@ -186,6 +207,12 @@ To run ACT-FAST without opening the Unity Editor:
 | Left Arrow | Return to the previous guided movement step |
 | P | Pause or resume guided movement |
 | Esc | Open pause controls or close an activity panel |
+
+### Simulated XR Mode
+
+Simulated XR mode uses the XR Interaction Simulator to provide desktop-based VR interaction.
+
+The simulator supports keyboard-based device positioning and simulated controller input. Its exact controls depend on the configured XR Interaction Simulator input bindings.
 
 ## Project Structure
 
@@ -204,6 +231,15 @@ CSI4104_Group7/
 │   │   ├── MainMenu.unity
 │   │   └── RehabilitationRoom.unity
 │   ├── Scripts/
+│   │   ├── MainMenuManager.cs
+│   │   ├── PlayerController.cs
+│   │   ├── PlayerInteraction.cs
+│   │   ├── RoomUIManager.cs
+│   │   ├── ArmExerciseManager.cs
+│   │   ├── ResourceStationManager.cs
+│   │   ├── WelcomeManager.cs
+│   │   ├── AccessibleUIFactory.cs
+│   │   └── DemoModeController.cs
 │   └── UI/
 │
 ├── Packages/
@@ -233,6 +269,7 @@ The application uses C# scripts to manage navigation, player movement, interacti
 | `ResourceStationManager.cs` | Manages educational resources within the rehabilitation room |
 | `WelcomeManager.cs` | Handles the welcome message when entering the environment |
 | `AccessibleUIFactory.cs` | Provides shared interface creation and styling components |
+| `DemoModeController.cs` | Switches between desktop and simulated XR modes and configures the corresponding cameras and interactions |
 
 ## Team
 
